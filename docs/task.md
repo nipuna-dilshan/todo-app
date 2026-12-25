@@ -24,7 +24,7 @@
 - [x] Delete dialog and SnackBars
 
 ## 4. Profile
-- [ ] Profile screen with counts, log out dialog
+- [x] Profile screen with counts, log out dialog
 
 ## 5. Test and Submit
 - [ ] CRUD, tick, live update from the Console
