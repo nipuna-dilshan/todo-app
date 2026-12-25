@@ -19,6 +19,15 @@ class _TestAuthService extends AuthService {
   String? get email => 'test@example.com';
 }
 
+class _RecordingAuthService extends _TestAuthService {
+  bool didSignOut = false;
+
+  @override
+  Future<void> signOut() async {
+    didSignOut = true;
+  }
+}
+
 class _FakeTaskService extends TaskService {
   _FakeTaskService(this.tasks);
 
@@ -85,5 +94,89 @@ void main() {
 
     expect(find.text('Completed task'), findsOneWidget);
     expect(find.text('Active task'), findsNothing);
+  });
+
+  testWidgets('Profile shows task counts and confirms logout', (
+    WidgetTester tester,
+  ) async {
+    final authService = _RecordingAuthService();
+    final taskService = _FakeTaskService([
+      const Task(
+        id: 'active-1',
+        title: 'Active task 1',
+        description: '',
+        isCompleted: false,
+        createdAt: null,
+      ),
+      const Task(
+        id: 'active-2',
+        title: 'Active task 2',
+        description: '',
+        isCompleted: false,
+        createdAt: null,
+      ),
+      const Task(
+        id: 'completed-1',
+        title: 'Completed task',
+        description: '',
+        isCompleted: true,
+        createdAt: null,
+      ),
+    ]);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: HomeScreen(
+          authService: authService,
+          taskService: taskService,
+          loginScreenBuilder: (_) => const SizedBox.shrink(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Profile').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Test User'), findsOneWidget);
+    expect(find.text('test@example.com'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('profile-total-count')),
+        matching: find.text('3'),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('profile-active-count')),
+        matching: find.text('2'),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('profile-completed-count')),
+        matching: find.text('1'),
+      ),
+      findsOneWidget,
+    );
+
+    await tester.ensureVisible(find.text('Log out'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Log out'));
+    await tester.pumpAndSettle();
+    expect(find.text('Log out?'), findsOneWidget);
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(authService.didSignOut, isFalse);
+
+    await tester.ensureVisible(find.text('Log out'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Log out'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Log out').last);
+    await tester.pumpAndSettle();
+    expect(authService.didSignOut, isTrue);
   });
 }

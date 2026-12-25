@@ -1,17 +1,58 @@
-# task_app
+# My Tasks
 
-A new Flutter project.
+A Flutter to-do app with Firebase Authentication and Cloud Firestore. Tasks are
+stored per user at `users/{uid}/tasks/{taskId}` and update in real time.
 
-## Getting Started
+## Firebase setup
 
-This project is a starting point for a Flutter application.
+The checked-in FlutterFire configuration and native Firebase files target the
+Android and iOS apps already configured for this project. In Firebase Console:
 
-A few resources to get you started if this is your first Flutter project:
+1. Open the Firebase project used by `lib/firebase_options.dart`.
+2. In **Authentication → Sign-in method**, enable **Email/Password**.
+3. Create a **Cloud Firestore** database.
+4. In **Firestore → Rules**, publish these rules:
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+   ```text
+   rules_version = '2';
+   service cloud.firestore {
+     match /databases/{database}/documents {
+       match /users/{uid}/tasks/{taskId} {
+         allow read, write: if request.auth != null && request.auth.uid == uid;
+       }
+     }
+   }
+   ```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+The app configuration files are `lib/firebase_options.dart`,
+`android/app/google-services.json`, and `ios/Runner/GoogleService-Info.plist`.
+If you connect a different Firebase project, configure its Android and iOS apps
+with the FlutterFire CLI and replace the corresponding generated configuration
+files.
+
+## Run and verify
+
+```sh
+flutter pub get
+flutter run
+```
+
+Run the automated checks with:
+
+```sh
+flutter analyze
+flutter test
+```
+
+## Manual Firebase checks
+
+After Firebase Authentication and Firestore are configured:
+
+1. Create an account, add a task, edit it, mark it complete, undo completion,
+   and delete it. Confirm each action updates the app.
+2. Add or change a task document in Firestore and confirm the app updates
+   without restarting.
+3. Create a second account and confirm it cannot see the first account's tasks.
+
+The profile shows the signed-in user's name and email alongside total, active,
+and completed task counts.

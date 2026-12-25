@@ -3,13 +3,13 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:task_app/models/task.dart';
 import 'package:task_app/screens/completed_tasks_screen.dart';
+import 'package:task_app/screens/profile_screen.dart';
 import 'package:task_app/screens/task_form_screen.dart';
 import 'package:task_app/screens/task_list_screen.dart';
 import 'package:task_app/services/auth_service.dart';
 import 'package:task_app/services/task_service.dart';
 import 'package:task_app/theme/app_theme.dart';
 import 'package:task_app/widgets/confirm_dialog.dart';
-import 'package:task_app/widgets/primary_button.dart';
 import 'package:task_app/widgets/task_state_views.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -186,8 +186,11 @@ class _HomeScreenState extends State<HomeScreen> {
                   onToggleTask: (task) => unawaited(_toggleTask(task)),
                   onDeleteTask: (task) => unawaited(_deleteTask(task)),
                 ),
-                _ProfileTab(
+                ProfileScreen(
                   authService: widget.authService,
+                  totalTaskCount: tasks.length,
+                  activeTaskCount: activeTasks.length,
+                  completedTaskCount: completedTasks.length,
                   onSignOut: () => unawaited(_confirmSignOut()),
                   isSigningOut: _isSigningOut,
                 ),
@@ -224,79 +227,6 @@ class _HomeScreenState extends State<HomeScreen> {
       bottomNavigationBar: _TaskNavigationBar(
         selectedIndex: _selectedIndex,
         onSelected: (index) => setState(() => _selectedIndex = index),
-      ),
-    );
-  }
-}
-
-class _ProfileTab extends StatelessWidget {
-  const _ProfileTab({
-    required this.authService,
-    required this.onSignOut,
-    required this.isSigningOut,
-  });
-
-  final AuthService authService;
-  final VoidCallback onSignOut;
-  final bool isSigningOut;
-
-  @override
-  Widget build(BuildContext context) {
-    final name = authService.displayName;
-    final email = authService.email;
-    final displayName = name == null || name.trim().isEmpty ? 'My Profile' : name;
-    final initial = displayName[0].toUpperCase();
-
-    return Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 448),
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.pageMargin),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                'Profile',
-                style: Theme.of(context).textTheme.displayMedium,
-              ),
-              const SizedBox(height: AppSpacing.section),
-              CircleAvatar(
-                radius: 36,
-                backgroundColor: AppColors.primary,
-                foregroundColor: AppColors.onPrimary,
-                child: Text(
-                  initial,
-                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                    color: AppColors.onPrimary,
-                  ),
-                ),
-              ),
-              const SizedBox(height: AppSpacing.medium),
-              Text(
-                displayName,
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.headlineMedium,
-              ),
-              if (email != null) ...[
-                const SizedBox(height: AppSpacing.small),
-                Text(
-                  email,
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: AppColors.inkSecondary,
-                  ),
-                ),
-              ],
-              const SizedBox(height: AppSpacing.section),
-              PrimaryButton(
-                label: isSigningOut ? 'Logging out...' : 'Log out',
-                icon: Icons.logout,
-                onPressed: isSigningOut ? null : onSignOut,
-              ),
-            ],
-          ),
-        ),
       ),
     );
   }
