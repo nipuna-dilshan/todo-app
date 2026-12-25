@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:task_app/screens/home_screen.dart';
 import 'package:task_app/screens/login_screen.dart';
-import 'package:task_app/screens/temporary_home_screen.dart';
 import 'package:task_app/services/auth_service.dart';
 import 'package:task_app/theme/app_theme.dart';
 
@@ -38,7 +38,11 @@ class _SplashScreenState extends State<SplashScreen> {
     }
 
     final Widget destination = isSignedIn
-        ? TemporaryHomeScreen(authService: _authService)
+        ? HomeScreen(
+            authService: _authService,
+            loginScreenBuilder: (_) =>
+                LoginScreen(authService: _authService),
+          )
         : LoginScreen(authService: _authService);
     Navigator.of(context).pushAndRemoveUntil<void>(
       MaterialPageRoute<void>(builder: (_) => destination),

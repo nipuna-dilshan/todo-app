@@ -18,3 +18,10 @@ String? validatePassword(String? value) {
   }
   return null;
 }
+
+String? validateTaskTitle(String? value) {
+  if (value == null || value.trim().isEmpty) {
+    return 'Task title is required.';
+  }
+  return null;
+}

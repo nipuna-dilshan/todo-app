@@ -16,12 +16,12 @@
 - [x] Temporary home screen with a log out button
 
 ## 3. Tasks data and UI (core of the assignment)
-- [ ] Task model and TaskService (stream, add, update, toggle, delete)
-- [ ] Home screen with bottom navigation (replaces the temporary home)
-- [ ] Task list: loading, empty, error, data
-- [ ] Completed tab with its own empty state
-- [ ] New and Edit Task form
-- [ ] Delete dialog and SnackBars
+- [x] Task model and TaskService (stream, add, update, toggle, delete)
+- [x] Home screen with bottom navigation (replaces the temporary home)
+- [x] Task list: loading, empty, error, data
+- [x] Completed tab with its own empty state
+- [x] New and Edit Task form
+- [x] Delete dialog and SnackBars
 
 ## 4. Profile
 - [ ] Profile screen with counts, log out dialog
