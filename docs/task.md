@@ -2,18 +2,18 @@
 
 ## 1. Setup
 - [x] Create project and initialize Firebase
-- [ ] Add firebase_auth, cloud_firestore, google_fonts
+- [x] Add firebase_auth, cloud_firestore, google_fonts
 - [ ] Console: enable Email/Password, create Firestore database
 - [ ] Console: publish rules:
       match /users/{uid}/tasks/{taskId} {
         allow read, write: if request.auth != null && request.auth.uid == uid;
       }
-- [ ] app_theme.dart and shared widgets
+- [x] app_theme.dart and shared widgets
 
 ## 2. Auth
-- [ ] AuthService
-- [ ] Splash, Login, Sign Up, Forgot Password
-- [ ] Temporary home screen with a log out button
+- [x] AuthService
+- [x] Splash, Login, Sign Up, Forgot Password
+- [x] Temporary home screen with a log out button
 
 ## 3. Tasks data and UI (core of the assignment)
 - [ ] Task model and TaskService (stream, add, update, toggle, delete)
