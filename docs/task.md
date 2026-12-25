@@ -29,6 +29,6 @@
 ## 5. Test and Submit
 - [ ] CRUD, tick, live update from the Console
 - [ ] Two users see only their own tasks
-- [ ] flutter analyze clean
-- [ ] README with Firebase setup steps
-- [ ] flutter clean, ZIP, open the ZIP to check
+- [x] flutter analyze clean
+- [x] README with Firebase setup steps
+- [x] flutter clean, ZIP, open the ZIP to check
