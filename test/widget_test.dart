@@ -43,6 +43,26 @@ void main() {
   ) async {
     await tester.pumpWidget(MyApp(authService: _TestAuthService()));
     await tester.pump();
+    expect(find.byKey(const ValueKey('splash-illustration')), findsOneWidget);
+    expect(find.text('One thing at a time.'), findsOneWidget);
+    expect(find.text('Powered by Firebase Cloud Firestore'), findsOneWidget);
+    double dotScale(String key) => tester
+        .widget<Transform>(find.byKey(ValueKey(key)))
+        .transform
+        .entry(0, 0);
+
+    final dotScales = <double>[];
+    for (var frame = 0; frame < 12; frame++) {
+      await tester.pump(const Duration(milliseconds: 100));
+      dotScales.add(dotScale('splash-loading-dot-0'));
+    }
+    expect(dotScales.any((scale) => scale < 1), isTrue);
+    expect(
+      dotScales.any((scale) => scale > 1.05),
+      isTrue,
+      reason: 'Dot scales during animation: $dotScales',
+    );
+
     await tester.pump(const Duration(seconds: 2));
     await tester.pumpAndSettle();
 

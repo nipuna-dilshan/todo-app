@@ -45,6 +45,7 @@ Loading and Error are states inside the list, not separate routes. Bottom naviga
 on Tasks, Completed and Profile. New and Edit Task are full screens with a back button.
 
 ## Details
+- Splash: centered `splash_illustration.jpg` in a dark outlined, rounded frame with a bottom shadow; below it show "My Tasks", "One thing at a time.", "Powered by Firebase Cloud Firestore", and three colored dots that pulse in sequence as a loading indicator, not a connection-status claim. Keep the existing authentication routing and minimum display duration.
 - Bottom navigation: Tasks, Completed, Profile, in a rounded outlined bar.
 - Do not add HTML-only search, notification bell, due date, priority, category or Cancel Sync controls.
 - Task card: checkbox, title, one-line description, "Added ..." line, round delete button.
