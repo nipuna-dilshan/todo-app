@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:task_app/screens/home_screen.dart';
 import 'package:task_app/screens/sign_up_screen.dart';
-import 'package:task_app/screens/temporary_home_screen.dart';
 import 'package:task_app/screens/forgot_password_screen.dart';
 import 'package:task_app/services/auth_service.dart';
 import 'package:task_app/theme/app_theme.dart';
@@ -63,7 +63,11 @@ class _LoginScreenState extends State<LoginScreen> {
   void _openHome() {
     Navigator.of(context).pushAndRemoveUntil<void>(
       MaterialPageRoute<void>(
-        builder: (_) => TemporaryHomeScreen(authService: widget.authService),
+        builder: (_) => HomeScreen(
+          authService: widget.authService,
+          loginScreenBuilder: (_) =>
+              LoginScreen(authService: widget.authService),
+        ),
       ),
       (_) => false,
     );
@@ -168,6 +172,8 @@ class _LoginScreenState extends State<LoginScreen> {
                               MaterialPageRoute<void>(
                                 builder: (_) => SignUpScreen(
                                   authService: widget.authService,
+                                  loginScreenBuilder: (_) =>
+                                      LoginScreen(authService: widget.authService),
                                 ),
                               ),
                             );

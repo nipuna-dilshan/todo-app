@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:task_app/screens/temporary_home_screen.dart';
+import 'package:task_app/screens/home_screen.dart';
 import 'package:task_app/services/auth_service.dart';
 import 'package:task_app/theme/app_theme.dart';
 import 'package:task_app/utils/form_validators.dart';
@@ -8,9 +8,14 @@ import 'package:task_app/widgets/auth_header.dart';
 import 'package:task_app/widgets/primary_button.dart';
 
 class SignUpScreen extends StatefulWidget {
-  const SignUpScreen({super.key, required this.authService});
+  const SignUpScreen({
+    super.key,
+    required this.authService,
+    required this.loginScreenBuilder,
+  });
 
   final AuthService authService;
+  final WidgetBuilder loginScreenBuilder;
 
   @override
   State<SignUpScreen> createState() => _SignUpScreenState();
@@ -53,7 +58,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
       }
       Navigator.of(context).pushAndRemoveUntil<void>(
         MaterialPageRoute<void>(
-          builder: (_) => TemporaryHomeScreen(authService: widget.authService),
+          builder: (_) => HomeScreen(
+            authService: widget.authService,
+            loginScreenBuilder: widget.loginScreenBuilder,
+          ),
         ),
         (_) => false,
       );
