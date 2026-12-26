@@ -76,24 +76,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: IconButton(
-                        tooltip: 'Back to login',
-                        onPressed: () => Navigator.of(context).pop(),
-                        style: IconButton.styleFrom(
-                          backgroundColor: AppColors.surface,
-                          foregroundColor: AppColors.ink,
-                          side: const BorderSide(
-                            color: AppColors.ink,
-                            width: 2,
-                          ),
-                          shape: const CircleBorder(),
-                        ),
-                        icon: const Icon(Icons.chevron_left),
-                      ),
-                    ),
-                    const SizedBox(height: AppSpacing.small),
                     const AuthHeader(
                       title: 'Reset Your Password',
                       subtitle: 'Enter your registered email to receive a secure reset link.',
@@ -106,6 +88,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       keyboardType: TextInputType.emailAddress,
                       textInputAction: TextInputAction.done,
                       validator: validateEmail,
+                      unfocusOnTapOutside: true,
                       prefixIcon: const Icon(
                         Icons.mail_outline,
                         color: AppColors.inkSecondary,

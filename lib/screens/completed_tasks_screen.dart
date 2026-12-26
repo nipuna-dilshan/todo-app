@@ -3,6 +3,7 @@ import 'package:task_app/models/task.dart';
 import 'package:task_app/theme/app_theme.dart';
 import 'package:task_app/widgets/task_state_views.dart';
 import 'package:task_app/widgets/task_tile.dart';
+import 'package:task_app/widgets/notification_bell_icon.dart';
 
 class CompletedTasksScreen extends StatelessWidget {
   const CompletedTasksScreen({
@@ -30,9 +31,16 @@ class CompletedTasksScreen extends StatelessWidget {
             AppSpacing.pageMargin,
             AppSpacing.large,
           ),
-          child: Text(
-            'Completed Tasks',
-            style: Theme.of(context).textTheme.displayMedium,
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  'Completed Tasks',
+                  style: Theme.of(context).textTheme.displayMedium,
+                ),
+              ),
+              const NotificationBellIcon(),
+            ],
           ),
         ),
         Expanded(
@@ -53,14 +61,15 @@ class CompletedTasksScreen extends StatelessWidget {
                   itemBuilder: (context, index) {
                     final task = tasks[index];
                     return Padding(
-                      padding: const EdgeInsets.only(
-                        bottom: AppSpacing.medium,
-                      ),
+                      padding: const EdgeInsets.only(bottom: AppSpacing.medium),
                       child: TaskTile(
                         title: task.title,
                         description: task.description,
                         isCompleted: task.isCompleted,
                         createdAt: task.createdAt,
+                        dueDate: task.dueDate,
+                        priority: task.priority,
+                        category: task.category,
                         onTap: () => onTaskTap(task),
                         onToggle: () => onToggleTask(task),
                         onDelete: () => onDeleteTask(task),

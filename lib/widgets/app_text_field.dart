@@ -15,6 +15,9 @@ class AppTextField extends StatelessWidget {
     this.prefixIcon,
     this.suffixIcon,
     this.onChanged,
+    this.onTap,
+    this.readOnly = false,
+    this.unfocusOnTapOutside = false,
   }) : assert(maxLines > 0);
 
   final String label;
@@ -28,6 +31,9 @@ class AppTextField extends StatelessWidget {
   final Widget? prefixIcon;
   final Widget? suffixIcon;
   final ValueChanged<String>? onChanged;
+  final VoidCallback? onTap;
+  final bool readOnly;
+  final bool unfocusOnTapOutside;
 
   @override
   Widget build(BuildContext context) {
@@ -49,6 +55,11 @@ class AppTextField extends StatelessWidget {
           obscureText: obscureText,
           maxLines: obscureText ? 1 : maxLines,
           onChanged: onChanged,
+          onTap: onTap,
+          onTapOutside: unfocusOnTapOutside
+              ? (_) => FocusScope.of(context).unfocus()
+              : null,
+          readOnly: readOnly,
           style: theme.textTheme.bodyMedium?.copyWith(color: AppColors.ink),
           decoration: InputDecoration(
             hintText: hintText,

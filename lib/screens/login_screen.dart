@@ -33,7 +33,7 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Future<void> _signIn() async {
-    if (!_formKey.currentState!.validate()) {
+    if (_isSubmitting || !_formKey.currentState!.validate()) {
       return;
     }
     FocusScope.of(context).unfocus();
@@ -108,6 +108,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       keyboardType: TextInputType.emailAddress,
                       textInputAction: TextInputAction.next,
                       validator: validateEmail,
+                      unfocusOnTapOutside: true,
                       prefixIcon: const Icon(
                         Icons.mail_outline,
                         color: AppColors.inkSecondary,
@@ -121,6 +122,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       textInputAction: TextInputAction.done,
                       validator: validatePassword,
                       obscureText: _obscurePassword,
+                      unfocusOnTapOutside: true,
                       prefixIcon: const Icon(
                         Icons.lock_outline,
                         color: AppColors.inkSecondary,
@@ -159,6 +161,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       label: _isSubmitting ? 'Signing in...' : 'Sign in',
                       icon: Icons.arrow_forward,
                       onPressed: _isSubmitting ? null : _signIn,
+                      isLoading: _isSubmitting,
                     ),
                     const SizedBox(height: AppSpacing.medium),
                     Wrap(
@@ -172,8 +175,9 @@ class _LoginScreenState extends State<LoginScreen> {
                               MaterialPageRoute<void>(
                                 builder: (_) => SignUpScreen(
                                   authService: widget.authService,
-                                  loginScreenBuilder: (_) =>
-                                      LoginScreen(authService: widget.authService),
+                                  loginScreenBuilder: (_) => LoginScreen(
+                                    authService: widget.authService,
+                                  ),
                                 ),
                               ),
                             );

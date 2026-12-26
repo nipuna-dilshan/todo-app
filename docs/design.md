@@ -47,8 +47,12 @@ on Tasks, Completed and Profile. New and Edit Task are full screens with a back 
 ## Details
 - Splash: centered `splash_illustration.jpg` in a dark outlined, rounded frame with a bottom shadow; below it show "My Tasks", "One thing at a time.", "Powered by Firebase Cloud Firestore", and three colored dots that pulse in sequence as a loading indicator, not a connection-status claim. Keep the existing authentication routing and minimum display duration.
 - Bottom navigation: Tasks, Completed, Profile, in a rounded outlined bar.
-- Do not add HTML-only search, notification bell, due date, priority, category or Cancel Sync controls.
-- Task card: checkbox, title, one-line description, "Added ..." line, round delete button.
+- Tasks home header: signed-in user's initials avatar, time-appropriate greeting, "Active Tasks" title, current date, and active-task count remaining.
+- Profile: short left-aligned yellow accent underline, large circular default "N" avatar overlapping the banner, name and email below, and a white outlined Log out button.
+- Tasks home: rounded outlined search field with a leading search icon and clear action; filter active tasks by title, description, category, or priority.
+- Task card: checkbox, title, one-line description, optional due date, priority and category, "Added ..." line, round delete button.
+- New and Edit Task: optional due date picker, Low/Medium/High priority selector (Medium by default), and optional category field.
+- Show the static notification bell icon on Tasks, Completed, Profile, New Task, and Edit Task screens; it has no action or push-notification behavior. Do not add Cancel Sync controls.
 - Completed task: title struck through, secondary color.
 - Add button: round, bottom right, +, color #F49900, Tasks tab only.
 - New and Edit Task: back button and main action; no bottom navigation.

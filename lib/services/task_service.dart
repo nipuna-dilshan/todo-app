@@ -35,6 +35,9 @@ class TaskService {
     required String id,
     required String title,
     required String description,
+    DateTime? dueDate,
+    TaskPriority priority = TaskPriority.medium,
+    String category = '',
   }) {
     final taskTitle = _validatedTitle(title);
     return _performWrite(
@@ -43,6 +46,9 @@ class TaskService {
         'description': description.trim(),
         'isCompleted': false,
         'createdAt': FieldValue.serverTimestamp(),
+        'dueDate': dueDate == null ? null : Timestamp.fromDate(dueDate),
+        'priority': priority.name,
+        'category': category.trim(),
       }),
     );
   }
@@ -51,12 +57,18 @@ class TaskService {
     required String id,
     required String title,
     required String description,
+    DateTime? dueDate,
+    TaskPriority priority = TaskPriority.medium,
+    String category = '',
   }) {
     final taskTitle = _validatedTitle(title);
     return _performWrite(
       () => _taskCollection.doc(id).update({
         'title': taskTitle,
         'description': description.trim(),
+        'dueDate': dueDate == null ? null : Timestamp.fromDate(dueDate),
+        'priority': priority.name,
+        'category': category.trim(),
       }),
     );
   }
@@ -77,6 +89,9 @@ class TaskService {
     final description = data['description'];
     final isCompleted = data['isCompleted'];
     final createdAt = data['createdAt'];
+    final dueDate = data['dueDate'];
+    final priority = data['priority'];
+    final category = data['category'];
 
     if (title is! String || title.trim().isEmpty) {
       throw const FormatException('A task is missing a valid title.');
@@ -90,6 +105,21 @@ class TaskService {
     if (createdAt != null && createdAt is! Timestamp) {
       throw const FormatException('A task creation date is invalid.');
     }
+    if (dueDate != null && dueDate is! Timestamp) {
+      throw const FormatException('A task due date is invalid.');
+    }
+    if (priority != null && priority is! String) {
+      throw const FormatException('A task priority has an invalid type.');
+    }
+    if (category != null && category is! String) {
+      throw const FormatException('A task category has an invalid type.');
+    }
+    final taskPriority = switch (priority) {
+      null || 'medium' => TaskPriority.medium,
+      'low' => TaskPriority.low,
+      'high' => TaskPriority.high,
+      _ => throw const FormatException('A task priority is invalid.'),
+    };
 
     return Task(
       id: document.id,
@@ -97,6 +127,9 @@ class TaskService {
       description: description as String? ?? '',
       isCompleted: isCompleted as bool? ?? false,
       createdAt: (createdAt as Timestamp?)?.toDate(),
+      dueDate: (dueDate as Timestamp?)?.toDate(),
+      priority: taskPriority,
+      category: category as String? ?? '',
     );
   }
 
