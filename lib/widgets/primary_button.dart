@@ -7,11 +7,13 @@ class PrimaryButton extends StatelessWidget {
     required this.label,
     required this.onPressed,
     this.icon,
+    this.isLoading = false,
   });
 
   final String label;
   final VoidCallback? onPressed;
   final IconData? icon;
+  final bool isLoading;
 
   @override
   Widget build(BuildContext context) {
@@ -25,10 +27,13 @@ class PrimaryButton extends StatelessWidget {
           ],
         ),
         child: ElevatedButton(
-          onPressed: onPressed,
+          onPressed: isLoading ? null : onPressed,
           style: ElevatedButton.styleFrom(
             backgroundColor: AppColors.primary,
+            disabledBackgroundColor: AppColors.primary,
             foregroundColor: AppColors.onPrimary,
+            disabledForegroundColor: AppColors.onPrimary,
+            overlayColor: Colors.transparent,
             elevation: 0,
             minimumSize: const Size.fromHeight(56),
             padding: const EdgeInsets.symmetric(
@@ -44,8 +49,19 @@ class PrimaryButton extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
+              if (isLoading) ...[
+                const SizedBox(
+                  width: 18,
+                  height: 18,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: AppColors.onPrimary,
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.small),
+              ],
               Text(label),
-              if (icon != null) ...[
+              if (!isLoading && icon != null) ...[
                 const SizedBox(width: AppSpacing.small),
                 Icon(icon, size: 20),
               ],

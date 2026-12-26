@@ -1,7 +1,10 @@
 # My Tasks
 
 A Flutter to-do app with Firebase Authentication and Cloud Firestore. Tasks are
-stored per user at `users/{uid}/tasks/{taskId}` and update in real time.
+stored per user at `users/{uid}/tasks/{taskId}` and update in real time. Tasks
+support title, description, completion status, optional due date and category,
+priority, and creation timestamp. The Tasks tab filters its live active-task
+list by title, description, category, or priority.
 
 ## Firebase setup
 

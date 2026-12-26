@@ -41,7 +41,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
   }
 
   Future<void> _signUp() async {
-    if (!_formKey.currentState!.validate()) {
+    if (_isSubmitting || !_formKey.currentState!.validate()) {
       return;
     }
     FocusScope.of(context).unfocus();
@@ -110,6 +110,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       hintText: 'Your name',
                       controller: _nameController,
                       textInputAction: TextInputAction.next,
+                      unfocusOnTapOutside: true,
                       validator: (value) {
                         if (value == null || value.trim().isEmpty) {
                           return 'Name is required.';
@@ -129,6 +130,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       keyboardType: TextInputType.emailAddress,
                       textInputAction: TextInputAction.next,
                       validator: validateEmail,
+                      unfocusOnTapOutside: true,
                       prefixIcon: const Icon(
                         Icons.mail_outline,
                         color: AppColors.inkSecondary,
@@ -142,6 +144,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       textInputAction: TextInputAction.next,
                       validator: validatePassword,
                       obscureText: _obscurePassword,
+                      unfocusOnTapOutside: true,
                       prefixIcon: const Icon(
                         Icons.lock_outline,
                         color: AppColors.inkSecondary,
@@ -179,6 +182,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         return null;
                       },
                       obscureText: _obscureConfirmPassword,
+                      unfocusOnTapOutside: true,
                       prefixIcon: const Icon(
                         Icons.lock_outline,
                         color: AppColors.inkSecondary,
@@ -205,6 +209,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           : 'Create account',
                       icon: Icons.arrow_forward,
                       onPressed: _isSubmitting ? null : _signUp,
+                      isLoading: _isSubmitting,
                     ),
                     const SizedBox(height: AppSpacing.small),
                     Wrap(

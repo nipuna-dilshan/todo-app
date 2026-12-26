@@ -176,6 +176,7 @@ class _HomeScreenState extends State<HomeScreen> {
               children: [
                 TaskListScreen(
                   tasks: activeTasks,
+                  displayName: widget.authService.displayName,
                   onTaskTap: (task) => unawaited(_openTaskForm(task: task)),
                   onToggleTask: (task) => unawaited(_toggleTask(task)),
                   onDeleteTask: (task) => unawaited(_deleteTask(task)),

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:task_app/services/auth_service.dart';
 import 'package:task_app/theme/app_theme.dart';
+import 'package:task_app/widgets/notification_bell_icon.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({
@@ -26,7 +27,6 @@ class ProfileScreen extends StatelessWidget {
     final displayName = name == null || name.trim().isEmpty
         ? 'My Profile'
         : name;
-    final initial = displayName[0].toUpperCase();
 
     return Center(
       child: ConstrainedBox(
@@ -41,25 +41,35 @@ class ProfileScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
-                'Profile Screen',
-                style: Theme.of(context).textTheme.headlineLarge,
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      'Profile Screen',
+                      style: Theme.of(context).textTheme.headlineLarge,
+                    ),
+                  ),
+                  const NotificationBellIcon(),
+                ],
               ),
               const SizedBox(height: AppSpacing.extraSmall),
-              Container(
-                width: 48,
-                height: 8,
-                decoration: BoxDecoration(
-                  color: AppColors.secondary,
-                  border: Border.all(color: AppColors.ink, width: 2),
-                  borderRadius: BorderRadius.circular(AppRadii.small),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Container(
+                  key: const ValueKey('profile-accent-underline'),
+                  width: 48,
+                  height: 8,
+                  decoration: BoxDecoration(
+                    color: AppColors.secondary,
+                    border: Border.all(color: AppColors.ink, width: 2),
+                    borderRadius: BorderRadius.circular(AppRadii.small),
+                  ),
                 ),
               ),
               const SizedBox(height: AppSpacing.large),
               _ProfileIdentityCard(
                 displayName: displayName,
                 email: authService.email,
-                initial: initial,
                 totalTaskCount: totalTaskCount,
                 activeTaskCount: activeTaskCount,
                 completedTaskCount: completedTaskCount,
@@ -116,7 +126,6 @@ class _ProfileIdentityCard extends StatelessWidget {
   const _ProfileIdentityCard({
     required this.displayName,
     required this.email,
-    required this.initial,
     required this.totalTaskCount,
     required this.activeTaskCount,
     required this.completedTaskCount,
@@ -124,7 +133,6 @@ class _ProfileIdentityCard extends StatelessWidget {
 
   final String displayName;
   final String? email;
-  final String initial;
   final int totalTaskCount;
   final int activeTaskCount;
   final int completedTaskCount;
@@ -134,6 +142,7 @@ class _ProfileIdentityCard extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Container(
+      key: const ValueKey('profile-identity-card'),
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: AppColors.surface,
@@ -225,39 +234,48 @@ class _ProfileIdentityCard extends StatelessWidget {
             ),
             child: Column(
               children: [
-                SizedBox(
-                  height: 48,
-                  child: Align(
-                    alignment: Alignment.topLeft,
-                    child: Transform.translate(
-                      offset: const Offset(0, -44),
-                      child: Container(
-                        padding: const EdgeInsets.all(3),
-                        decoration: const BoxDecoration(
-                          color: AppColors.surface,
-                          shape: BoxShape.circle,
-                          border: Border.fromBorderSide(
-                            BorderSide(color: AppColors.ink, width: 2),
+                Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    const SizedBox(width: double.infinity, height: 52),
+                    Positioned(
+                      top: -62,
+                      left: 0,
+                      right: 0,
+                      child: Center(
+                        child: Container(
+                          key: const ValueKey('profile-avatar-frame'),
+                          width: 98,
+                          height: 98,
+                          padding: const EdgeInsets.all(3),
+                          decoration: const BoxDecoration(
+                            color: AppColors.surface,
+                            shape: BoxShape.circle,
+                            border: Border.fromBorderSide(
+                              BorderSide(color: AppColors.ink, width: 2),
+                            ),
                           ),
-                        ),
-                        child: CircleAvatar(
-                          radius: 36,
-                          backgroundColor: AppColors.primarySoft,
-                          foregroundColor: AppColors.ink,
-                          child: Text(
-                            initial,
-                            style: theme.textTheme.headlineMedium,
+                          child: CircleAvatar(
+                            backgroundColor: AppColors.primarySoft,
+                            radius: 44,
+                            child: Text(
+                              'N',
+                              key: const ValueKey('profile-avatar-initial'),
+                              style: theme.textTheme.displayMedium?.copyWith(
+                                color: AppColors.primary,
+                              ),
+                            ),
                           ),
                         ),
                       ),
                     ),
-                  ),
+                  ],
                 ),
                 Text(
                   displayName,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.headlineMedium,
+                  style: theme.textTheme.headlineLarge,
                 ),
                 if (email != null) ...[
                   const SizedBox(height: AppSpacing.extraSmall),
@@ -454,12 +472,14 @@ class _SignOutButton extends StatelessWidget {
         onTap: isSigningOut ? null : onPressed,
         borderRadius: BorderRadius.circular(AppRadii.pill),
         child: Container(
+          key: const ValueKey('profile-logout-button'),
           constraints: const BoxConstraints(minHeight: 52),
           padding: const EdgeInsets.symmetric(
             horizontal: AppSpacing.section,
             vertical: AppSpacing.medium,
           ),
           decoration: const BoxDecoration(
+            color: AppColors.surface,
             borderRadius: BorderRadius.all(Radius.circular(AppRadii.pill)),
             boxShadow: [BoxShadow(color: AppColors.ink, offset: Offset(0, 3))],
           ),
